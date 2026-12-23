@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi Foundation</title>
+<style>
+:root{--bg:#f3f7f6;--ink:#10302f;--main:#0b6b63;--sun:#ffc43d;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:1rem 6vw}
+nav a{color:var(--ink);margin-left:1.5rem}
+#menu{display:none}
+.hero{background:var(--main);color:#fff;padding:5rem 6vw}
+h1{font:700 clamp(2.2rem,6vw,4rem)/1.1 Georgia,serif;max-width:14ch;margin:0 0 1rem}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);border:0;border-radius:6px;padding:.8rem 1.4rem;font:600 1rem system-ui;text-decoration:none;cursor:pointer}
+section{padding:3rem 6vw}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+article{background:var(--card);border-top:6px solid var(--sun);padding:1.2rem}
+form{display:grid;gap:.5rem;max-width:420px}
+input,select{padding:.7rem;border:1px solid #6b8582;border-radius:6px;font:inherit}
+:focus-visible{outline:3px solid #e0662b;outline-offset:2px}
+footer{padding:2rem 6vw;font-size:.9rem}
+@media(max-width:600px){#menu{display:block}nav{display:none;width:100%}nav.open{display:grid}nav a{margin:.5rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <strong>Saathi Foundation</strong>
+  <button id="menu" class="btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav"><a href="#work">Our work</a><a href="#join">Volunteer</a></nav>
+</header>
+<main>
+  <div class="hero">
+    <h1>Small help, close to home.</h1>
+    <p>We connect volunteers with learning, health and livelihood programmes.</p>
+    <a class="btn" href="#join">Become a volunteer</a>
+  </div>
+  <section id="work">
+    <h2>Our work</h2>
+    <div class="grid">
+      <article><h3>Learning circles</h3><p>Weekend reading and maths support for school children.</p></article>
+      <article><h3>Health camps</h3><p>Basic check-ups and awareness sessions in villages.</p></article>
+      <article><h3>Skill workshops</h3><p>Digital and tailoring classes for women.</p></article>
+    </div>
+  </section>
+  <section id="join">
+    <h2>Volunteer with us</h2>
+    <form id="form">
+      <label for="name">Your name</label><input id="name" required>
+      <label for="email">Email</label><input id="email" type="email" required>
+      <label for="area">Programme</label>
+      <select id="area"><option>Learning circles</option><option>Health camps</option><option>Skill workshops</option></select>
+      <button class="btn">Sign up</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer>Concept project for a fictional organisation. Form data is not sent or saved.</footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+menu.onclick=()=>menu.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+const form=document.getElementById('form');
+form.onsubmit=e=>{e.preventDefault();
+  document.getElementById('msg').textContent=`Thank you, ${document.getElementById('name').value}. This demo does not send your details.`;
+  form.reset();};
+</script>
+</body>
+</html>
